@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102536">
+
+  <title>Copperbelt Leadvision | Cabinet de conseil en Leadership & Stratégie</title>
+  <meta name="description" content="Copperbelt Leadvision accompagne les entreprises et les organisations en leadership, management, stratégie et développement institutionnel.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #0d2133;
+      --navy-mid: #143047;
+      --navy-light: #1c3f5c;
+      --gold: #c5a267;
+      --gold-hover: #d4b47c;
+      --gold-dark: #9c793e;
+      --cream: #f8f7f4;
+      --cream-dark: #ebe6dc;
+      --text: #24323f;
+      --muted: #64727f;
+      --border: rgba(16, 37, 54, 0.08);
+      --shadow-sm: 0 4px 20px rgba(13, 33, 51, 0.05);
+      --shadow-md: 0 12px 35px rgba(13, 33, 51, 0.09);
+      --radius: 4px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    header {
+      height: 82px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13, 33, 51, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      height: 74px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 16px;
+      background: rgba(197, 162, 103, 0.1);
+    }
+
+    .logo img {
+      width: 45px;
+      height: 45px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: white;
+    }
+
+    .logo-name {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      line-height: 1.1;
+    }
+
+    .logo-name span {
+      display: block;
+      color: var(--gold);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-top: 4px;
+    }
+
+    /* Navigation Desktop */
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .desktop-nav a {
+      color: #dce4eb;
+      font-size: 13px;
+      font-weight: 500;
+      position: relative;
+      padding: 6px 0;
+      transition: var(--transition);
+    }
+
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: var(--transition);
+    }
+
+    .desktop-nav a:hover {
+      color: #ffffff;
+    }
+
+    .desktop-nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-phone {
+      color: #e2e8ed;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+    }
+
+    .header-phone:hover {
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .header-phone i {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .menu-button {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .menu-button:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ================= SIDE MENU ================= */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 17, 27, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 1001;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: -380px;
+      width: 340px;
+      max-width: 88vw;
+      height: 100dvh;
+      background: var(--navy);
+      z-index: 1002;
+      padding: 28px 30px;
+      transition: right 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .side-menu.active {
+      right: 0;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .close-menu {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      border: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .close-menu:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .menu-links {
+      margin-top: 16px;
+      flex: 1;
+    }
+
+    .menu-links a {
+      display: flex;
+      align-items: center;
+      color: #e0e7ed;
+      padding: 14px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .menu-links a i {
+      color: var(--gold);
+      width: 28px;
+      font-size: 14px;
+    }
+
+    .menu-links a:hover {
+      color: var(--gold);
+      padding-left: 12px;
+    }
+
+    .menu-actions {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .menu-actions a {
+      text-align: center;
+      padding: 12px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .menu-actions .btn-menu-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .menu-actions .btn-menu-outline {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      min-height: calc(100vh - 82px);
+      max-height: 820px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(100deg,
+          rgba(9, 25, 40, 0.95) 0%,
+          rgba(13, 33, 51, 0.85) 52%,
+          rgba(13, 33, 51, 0.48) 100%),
+        url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=85')
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 90px 0;
+      color: #ffffff;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(197, 162, 103, 0.14);
+      border: 1px solid rgba(197, 162, 103, 0.35);
+      padding: 7px 14px;
+      border-radius: 2px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.15;
+      font-weight: 600;
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: #d6dfe6;
+      font-size: clamp(14.5px, 1.5vw, 16px);
+      line-height: 1.85;
+      margin-bottom: 36px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 50px;
+      padding: 0 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 6px 20px rgba(197, 162, 103, 0.25);
+    }
+
+    .btn-gold:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-outline:hover {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* ================= SECTIONS COMMUNES ================= */
+    .small-title {
+      color: var(--gold-dark);
+      font-size: 11.5px;
+      letter-spacing: 2.2px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .small-title::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.24;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* ================= PRESENTATION ================= */
+    .intro {
+      padding: 95px 0;
+      background: #ffffff;
+    }
+
+    .intro-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .intro-text {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .intro-quote {
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      padding: 36px 34px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro-quote i.quote-icon {
+      color: rgba(197, 162, 103, 0.25);
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .intro-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(19px, 2.3vw, 24px);
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    .intro-quote span {
+      display: block;
+      color: var(--gold-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-top: 20px;
+    }
+
+    /* ================= STRATEGIE ================= */
+    .strategy {
+      padding: 95px 0;
+      background: var(--cream);
+    }
+
+    .strategy-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .strategy-image-wrapper {
+      position: relative;
+    }
+
+    .strategy-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: 110px;
+      height: 110px;
+      border-top: 3px solid var(--gold);
+      border-left: 3px solid var(--gold);
+      z-index: 0;
+    }
+
+    .strategy-image {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      display: block;
+    }
+
+    .strategy-content p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .strategy-list {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .strategy-list div {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #ffffff;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .strategy-list i {
+      color: var(--gold-dark);
+      background: rgba(197, 162, 103, 0.16);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ================= EXPERTISES ================= */
+    .services {
+      padding: 95px 0;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .services .small-title {
+      color: var(--gold);
+    }
+
+    .services-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .services .section-title {
+      color: #ffffff;
+      max-width: 520px;
+      margin-bottom: 0;
+    }
+
+    .services-heading p {
+      max-width: 420px;
+      color: #c2ced8;
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .service:hover {
+      background: var(--navy-mid);
+      transform: translateY(-4px);
+      border-color: rgba(197, 162, 103, 0.35);
+    }
+
+    .service:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      background: rgba(197, 162, 103, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .service i {
+      font-size: 20px;
+      color: var(--gold);
+    }
+
+    .service h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .service p {
+      color: #b7c3cd;
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+
+    /* ================= ACCOMPAGNEMENT / PRESTATIONS ================= */
+    .approach {
+      padding: 95px 0;
+      background: #ffffff;
+    }
+
+    .approach-heading {
+      max-width: 680px;
+      margin-bottom: 50px;
+    }
+
+    .approach-heading p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .approach-item {
+      background: var(--cream);
+      border-top: 3px solid var(--gold);
+      padding: 28px 24px;
+      border-radius: 0 0 var(--radius) var(--radius);
+      transition: var(--transition);
+    }
+
+    .approach-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      background: #ffffff;
+    }
+
+    .approach-item span {
+      color: var(--gold-dark);
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      display: block;
+      line-height: 1;
+    }
+
+    .approach-item h3 {
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 16px 0 10px;
+    }
+
+    .approach-item p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    /* ================= PUBLIC CIBLE / CLIENTS ================= */
+    .clients {
+      padding: 85px 0;
+      background: var(--cream);
+    }
+
+    .clients-heading {
+      max-width: 700px;
+      margin-bottom: 36px;
+    }
+
+    .clients-heading p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .clients-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .clients-list span {
+      padding: 14px 20px;
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .clients-list span:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .clients-list i {
+      color: var(--gold-dark);
+      font-size: 14px;
+    }
+
+    /* ================= CONTACT / CTA FINAL ================= */
+    .final-cta {
+      padding: 90px 5%;
+      background: linear-gradient(135deg, var(--cream-dark) 0%, #dfd6c5 100%);
+      text-align: center;
+    }
+
+    .final-cta-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .final-cta p {
+      color: #49545e;
+      font-size: 15px;
+      line-height: 1.85;
+      margin-bottom: 30px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .btn-navy-outline {
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .btn-navy-outline:hover {
+      background: var(--navy);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      padding: 65px 0 28px;
+      background: #081724;
+      color: #aebbc5;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand h3 {
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .footer-brand span {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-top: 3px;
+    }
+
+    .footer-brand p {
+      max-width: 360px;
+      font-size: 13.5px;
+      line-height: 1.85;
+      margin-top: 18px;
+      color: #98a7b3;
+    }
+
+    .footer-column h4 {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+
+    .footer-column a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      margin: 12px 0;
+      color: #aebbc5;
+      transition: var(--transition);
+    }
+
+    .footer-column a i {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .footer-column a:hover {
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding-top: 24px;
+      font-size: 12px;
+      color: #8493a0;
+    }
+
+    /* ================= ANIMATIONS SCROLL ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1050px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .approach-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .intro-layout,
+      .strategy-layout {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .strategy-image {
+        height: 340px;
+      }
+
+      .services-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        height: 70px;
+        padding: 0 5%;
+      }
+
+      .logo img,
+      .logo-icon-fallback {
+        width: 39px;
+        height: 39px;
+      }
+
+      .logo-name {
+        font-size: 13px;
+      }
+
+      .header-phone span {
+        display: none;
+      }
+
+      .header-phone {
+        padding: 10px 12px;
+      }
+
+      .hero {
+        min-height: auto;
+        background-position: 62% center;
+      }
+
+      .hero-content {
+        padding: 68px 0;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .intro,
+      .strategy,
+      .services,
+      .approach,
+      .clients,
+      .final-cta {
+        padding: 65px 0;
+      }
+
+      .final-cta {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .intro-quote {
+        padding: 26px 22px;
+      }
+
+      .strategy-image-wrapper::before {
+        display: none;
+      }
+
+      .strategy-image {
+        height: 270px;
+      }
+
+      .services-grid,
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .clients-list {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header id="mainHeader">
+  <a href="#accueil" class="logo">
+    <img src="images/logo.png" alt="Logo Copperbelt Leadvision"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <div class="logo-icon-fallback" style="display: none;">CL</div>
+    <div class="logo-name">
+      COPPERBELT
+      <span>LEADVISION</span>
+    </div>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a>
+    <a href="#presentation">Le cabinet</a>
+    <a href="#strategie">Approche</a>
+    <a href="#services">Expertises</a>
+    <a href="#accompagnement">Prestations</a>
+    <a href="#clients">Clients</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-right">
+    <a href="tel:+243977256676" class="header-phone" aria-label="Appeler le cabinet">
+      <i class="fas fa-phone"></i> <span>+243 977 256 676</span>
+    </a>
+
+    <button class="menu-button" id="menuBtn"
+            aria-label="Ouvrir le menu" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="side-menu" id="sideMenu" aria-label="Menu latéral">
+  <div class="menu-top">
+    <span>LEADVISION</span>
+    <button class="close-menu" id="closeMenu" aria-label="Fermer le menu">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="menu-links">
+    <a href="#accueil"><i class="fas fa-house"></i> Accueil</a>
+    <a href="#presentation"><i class="fas fa-building"></i> Le cabinet</a>
+    <a href="#strategie"><i class="fas fa-route"></i> Notre approche</a>
+    <a href="#services"><i class="fas fa-briefcase"></i> Nos expertises</a>
+    <a href="#accompagnement"><i class="fas fa-list-check"></i> Nos prestations</a>
+    <a href="#clients"><i class="fas fa-users"></i> Nos clients</a>
+    <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+  </div>
+
+  <div class="menu-actions">
+    <a href="inscription.html" class="btn-menu-gold">Inscription</a>
+    <a href="connexion.html" class="btn-menu-outline">Connexion</a>
+  </div>
+</aside>
+
+<main>
+
+  <!-- ACCUEIL -->
+  <section class="hero" id="accueil">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-compass"></i> Cabinet de consultance en leadership & stratégie
+      </div>
+
+      <h1>
+        Transformez vos ambitions
+        <span>en réalisations concrètes.</span>
+      </h1>
+
+      <p>
+        Copperbelt Leadvision accompagne les entrepreneurs, les entreprises
+        et les organisations dans leurs réflexions stratégiques,
+        leur développement institutionnel et l'amélioration durable de leur gestion.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="inscription.html" class="btn btn-gold">
+          Prendre contact
+          <i class="fas fa-arrow-right"></i>
+        </a>
+
+        <a href="#services" class="btn btn-outline">
+          Nos domaines d'expertise
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTATION -->
+  <section class="intro" id="presentation">
+    <div class="container intro-layout reveal">
+      <div>
+        <div class="small-title">Qui sommes-nous ?</div>
+
+        <h2 class="section-title">
+          Des idées ambitieuses ont besoin d'une direction claire.
+        </h2>
+
+        <p class="intro-text">
+          Copperbelt Leadvision est un cabinet de consultance spécialisé
+          dans le leadership, le management et les stratégies de développement.
+          Nous aidons les dirigeants et les organisations à mieux comprendre
+          leurs enjeux, à définir leurs priorités et à mettre en place
+          des solutions pragmatiques adaptées à leurs objectifs.
+        </p>
+      </div>
+
+      <div class="intro-quote">
+        <i class="fas fa-quote-left quote-icon"></i>
+        <p>
+          « Les idées les plus brillantes du monde sont nulles et sans valeur
+          si elles ne sont pas accompagnées d'un leadership à la hauteur
+          et de stratégies compatibles. »
+        </p>
+        <span>Notre conviction</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROCHE STRATEGIQUE -->
+  <section class="strategy" id="strategie">
+    <div class="container strategy-layout reveal">
+      <div class="strategy-image-wrapper">
+        <img class="strategy-image"
+             src="images/stratetgie.png"
+             alt="Réunion stratégique Copperbelt Leadvision"
+             onerror="this.src='https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85'">
+      </div>
+
+      <div class="strategy-content">
+        <div class="small-title">Notre approche</div>
+
+        <h2 class="section-title">
+          Une stratégie claire pour avancer dans la bonne direction.
+        </h2>
+
+        <p>
+          Une stratégie est un chemin qui relie une ambition à sa réalisation.
+          Elle permet de définir les objectifs, de choisir les moyens nécessaires
+          et d'organiser les actions à entreprendre.
+        </p>
+
+        <p>
+          Cependant, aucune organisation n'évolue dans un environnement
+          totalement prévisible. Une stratégie doit donc être évaluée
+          et ajustée avec agilité lorsque les circonstances l'exigent.
+        </p>
+
+        <div class="strategy-list">
+          <div>
+            <i class="fas fa-check"></i>
+            <span>Analyser rigoureusement les réalités avant de prendre des décisions.</span>
+          </div>
+
+          <div>
+            <i class="fas fa-check"></i>
+            <span>Définir des objectifs cohérents et des priorités précises.</span>
+          </div>
+
+          <div>
+            <i class="fas fa-check"></i>
+            <span>Adapter les actions aux changements et aux défis du terrain.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISES -->
+  <section class="services" id="services">
+    <div class="container reveal">
+      <div class="services-heading">
+        <div>
+          <div class="small-title">Nos domaines d'expertise</div>
+          <h2 class="section-title">
+            Nos domaines d'intervention.
+          </h2>
+        </div>
+
+        <p>
+          Nous intervenons sur des enjeux essentiels au développement,
+          à la performance et à la stabilité des entreprises
+          et des institutions.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service">
+          <div class="service-icon"><i class="fas fa-users"></i></div>
+          <h3>Leadership transformationnel</h3>
+          <p>
+            Renforcer les capacités des dirigeants à mobiliser leurs équipes,
+            conduire le changement et atteindre des objectifs communs.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Management des entreprises</h3>
+          <p>
+            Améliorer les pratiques de gestion, l'organisation interne
+            et la performance opérationnelle des entreprises.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon"><i class="fas fa-handshake"></i></div>
+          <h3>Résolution des conflits et peacebuilding</h3>
+          <p>
+            Encourager le dialogue, faciliter la résolution des différends
+            et contribuer à la construction d'une paix durable.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon"><i class="fas fa-chess"></i></div>
+          <h3>Stratégies corporate</h3>
+          <p>
+            Définir des orientations stratégiques cohérentes
+            et soutenir la croissance durable des organisations.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon"><i class="fas fa-mountain"></i></div>
+          <h3>Gouvernance minière</h3>
+          <p>
+            Accompagner les réflexions relatives à la gouvernance,
+            à la responsabilité sociétale et au développement du secteur minier.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon"><i class="fas fa-globe"></i></div>
+          <h3>Partenariats d'investissement</h3>
+          <p>
+            Faciliter les relations stratégiques et identifier
+            des opportunités de collaboration et d'investissement.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESTATIONS / ACCOMPAGNEMENT -->
+  <section class="approach" id="accompagnement">
+    <div class="container reveal">
+      <div class="approach-heading">
+        <div class="small-title">Nos prestations</div>
+        <h2 class="section-title">Un accompagnement structuré à chaque étape.</h2>
+        <p>
+          De l'analyse initiale jusqu'au déploiement opérationnel, nous bâtissons
+          des interventions sur mesure adaptées aux réalités de votre organisation.
+        </p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="approach-item">
+          <span>01</span>
+          <h3>Diagnostic & Audit</h3>
+          <p>Évaluation approfondie de votre organisation, de sa gouvernance et de ses leviers de croissance.</p>
+        </div>
+
+        <div class="approach-item">
+          <span>02</span>
+          <h3>Conseil Stratégique</h3>
+          <p>Élaboration de plans d'action clairs, structuration des priorités et aide à la décision.</p>
+        </div>
+
+        <div class="approach-item">
+          <span>03</span>
+          <h3>Formation & Coaching</h3>
+          <p>Montée en compétence des cadres, dirigeants et équipes sur le leadership et le management.</p>
+        </div>
+
+        <div class="approach-item">
+          <span>04</span>
+          <h3>Suivi & Médiation</h3>
+          <p>Accompagnement dans l'exécution, facilitation du dialogue et ajustement continu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLIC CIBLE / CLIENTS -->
+  <section class="clients" id="clients">
+    <div class="container reveal">
+      <div class="clients-heading">
+        <div class="small-title">Nos clients</div>
+        <h2 class="section-title">Qui accompagnons-nous ?</h2>
+        <p>
+          Nous collaborons avec une diversité d'acteurs économiques et institutionnels
+          désireux de renforcer leur impact et leur efficacité.
+        </p>
+      </div>
+
+      <div class="clients-list">
+        <span><i class="fas fa-building"></i> Entreprises privées & PME</span>
+        <span><i class="fas fa-helmet-safety"></i> Acteurs du secteur minier</span>
+        <span><i class="fas fa-landmark"></i> Institutions publiques & parapubliques</span>
+        <span><i class="fas fa-hands-holding-circle"></i> ONG & Organisations internationales</span>
+        <span><i class="fas fa-user-tie"></i> Dirigeants & Entrepreneurs</span>
+        <span><i class="fas fa-handshake-angle"></i> Investisseurs & Partenaires</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA FINAL -->
+  <section class="final-cta" id="contact">
+    <div class="final-cta-inner reveal">
+      <h2>Prêt à donner une nouvelle dimension à vos projets ?</h2>
+      <p>
+        Échangeons sur vos enjeux stratégiques et définissons ensemble
+        les meilleures solutions pour accompagner votre croissance.
+      </p>
+      <div class="cta-buttons">
+        <a href="inscription.html" class="btn btn-navy">
+          Démarrer un échange <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="tel:+243977256676" class="btn btn-navy-outline">
+          <i class="fas fa-phone"></i> +243 977 256 676
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>COPPERBELT</h3>
+        <span>LEADVISION</span>
+        <p>
+          Cabinet de consultance en leadership, management
+          et stratégies de développement. Nous accompagnons
+          les organisations dans la concrétisation de leurs ambitions.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Navigation</h4>
+        <a href="#accueil"><i class="fas fa-chevron-right"></i> Accueil</a>
+        <a href="#presentation"><i class="fas fa-chevron-right"></i> Le cabinet</a>
+        <a href="#services"><i class="fas fa-chevron-right"></i> Nos expertises</a>
+        <a href="#accompagnement"><i class="fas fa-chevron-right"></i> Nos prestations</a>
+        <a href="#clients"><i class="fas fa-chevron-right"></i> Nos clients</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Contact & Accès</h4>
+        <a href="tel:+243977256676">
+          <i class="fas fa-phone"></i> +243 977 256 676
+        </a>
+        <a href="inscription.html">
+          <i class="fas fa-user-plus"></i> Prendre contact / Inscription
+        </a>
+        <a href="connexion.html">
+          <i class="fas fa-right-to-bracket"></i> Espace client (Connexion)
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Copperbelt Leadvision. Tous droits réservés.</span>
+      <span>Leadership · Management · Stratégie</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Gestion du menu latéral
+  const menuBtn = document.getElementById('menuBtn');
+  const closeMenu = document.getElementById('closeMenu');
+  const sideMenu = document.getElementById('sideMenu');
+  const overlay = document.getElementById('menuOverlay');
+  const menuLinks = sideMenu.querySelectorAll('a');
+
+  function openMenu() {
+    sideMenu.classList.add('active');
+    overlay.classList.add('active');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSideMenu() {
+    sideMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  menuBtn.addEventListener('click', openMenu);
+  closeMenu.addEventListener('click', closeSideMenu);
+  overlay.addEventListener('click', closeSideMenu);
+
+  // Fermer le menu automatiquement au clic sur un lien
+  menuLinks.forEach(link => {
+    link.addEventListener('click', closeSideMenu);
+  });
+
+  // Fermer avec la touche Échap
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sideMenu.classList.contains('active')) {
+      closeSideMenu();
+    }
+  });
+
+  // Effet d'ombre sur le header au défilement
+  const header = document.getElementById('mainHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // Animation douce à l'apparition des sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
