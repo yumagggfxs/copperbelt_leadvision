@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription | Copperbelt Leadvision</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --navy:#091827;
+  --navy2:#102a40;
+  --gold:#c6a15b;
+  --light:#f5f3ee;
+  --white:#fff;
+  --muted:#718096;
+  --danger:#c0392b;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  background:
+    linear-gradient(120deg,rgba(9,24,39,.96),rgba(16,42,64,.92)),
+    url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85') center/cover fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 15px;
+}
+
+.container {
+  width:100%;
+  max-width:540px;
+  background:var(--white);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+.header {
+  background:var(--navy);
+  text-align:center;
+  padding:30px 20px;
+  color:white;
+  border-bottom:4px solid var(--gold);
+}
+
+.logo {
+  width:76px;
+  height:76px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  background:white;
+  padding:3px;
+  margin-bottom:12px;
+}
+
+.header h1 {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  letter-spacing:.5px;
+}
+
+.header p {
+  color:#d4dce4;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-top:7px;
+  text-transform:uppercase;
+}
+
+.content {
+  padding:30px;
+}
+
+.content h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:25px;
+  margin-bottom:7px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:25px;
+  line-height:1.6;
+}
+
+.form-group {
+  margin-bottom:17px;
+}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.input-box {
+  position:relative;
+}
+
+.input-box i {
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--gold);
+  font-size:15px;
+}
+
+input,select {
+  width:100%;
+  height:49px;
+  border:1px solid #dce2e8;
+  border-radius:9px;
+  padding:0 14px 0 42px;
+  font-family:inherit;
+  font-size:14px;
+  outline:none;
+  background:#fafbfd;
+  color:var(--navy);
+  transition:.25s;
+}
+
+select {
+  cursor:pointer;
+}
+
+input:focus,select:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(198,161,91,.13);
+  background:white;
+}
+
+.password-note {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.error {
+  display:none;
+  background:#fff0ef;
+  border:1px solid #f1c4c0;
+  color:var(--danger);
+  padding:11px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:15px;
+  line-height:1.5;
+}
+
+.success {
+  display:none;
+  background:#edf9f0;
+  border:1px solid #b9e4c3;
+  color:#216b36;
+  padding:11px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:15px;
+  line-height:1.5;
+}
+
+.submit-btn {
+  width:100%;
+  height:51px;
+  border:none;
+  border-radius:9px;
+  background:var(--gold);
+  color:var(--navy);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:.25s;
+  margin-top:8px;
+}
+
+.submit-btn:hover {
+  background:#b48c43;
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(198,161,91,.25);
+}
+
+.submit-btn:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
+.login-link {
+  text-align:center;
+  margin-top:23px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.login-link a {
+  color:var(--navy);
+  font-weight:800;
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:2px;
+}
+
+.login-link a:hover {
+  color:#b48c43;
+}
+
+.footer {
+  text-align:center;
+  padding:16px;
+  background:#f7f8fa;
+  color:#8994a1;
+  font-size:11px;
+  border-top:1px solid #edf0f3;
+}
+
+@media(max-width:480px) {
+  .content {
+    padding:23px 19px;
+  }
+
+  .header h1 {
+    font-size:21px;
+  }
+
+  .content h2 {
+    font-size:23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <img src="images/logo.png" class="logo" alt="Logo Copperbelt Leadvision">
+    <h1>Copperbelt Leadvision</h1>
+    <p>Leadership • Stratégies • Excellence</p>
+  </div>
+
+  <div class="content">
+
+    <h2>Créer un compte</h2>
+
+    <p class="subtitle">
+      Rejoignez Copperbelt Leadvision et bénéficiez de nos services de conseil,
+      de formation et d'accompagnement stratégique.
+    </p>
+
+    <div class="error" id="errorMessage" role="alert"></div>
+    <div class="success" id="successMessage" role="status"></div>
+
+    <form id="registerForm">
+
+      <div class="form-group">
+        <label for="nom">Nom</label>
+        <div class="input-box">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="family-name" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="postnom">Post-nom</label>
+        <div class="input-box">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="postnom" name="postnom" placeholder="Votre post-nom" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="service">Service sollicité</label>
+        <div class="input-box">
+          <i class="fa-solid fa-briefcase"></i>
+          <select id="service" name="service" required>
+            <option value="">-- Choisissez un service --</option>
+            <option value="Leadership transformationnel">Leadership transformationnel</option>
+            <option value="Management des entreprises">Management des entreprises</option>
+            <option value="Résolution des conflits et peacebuilding">Résolution des conflits et peacebuilding</option>
+            <option value="Stratégies corporate">Stratégies corporate</option>
+            <option value="Gouvernance minière">Gouvernance minière</option>
+            <option value="Partenariats d'investissements">Partenariats d'investissements</option>
+            <option value="Diagnostic institutionnel">Diagnostic institutionnel</option>
+            <option value="Plan de développement institutionnel">Plan de développement institutionnel</option>
+            <option value="Autre demande">Autre demande</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse e-mail</label>
+        <div class="input-box">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" id="email" name="email" placeholder="exemple@email.com" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <div class="input-box">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="password" name="password"
+                 placeholder="Minimum 6 caractères" minlength="6"
+                 autocomplete="new-password" required>
+        </div>
+        <p class="password-note">Votre mot de passe doit contenir au moins 6 caractères.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirmer le mot de passe</label>
+        <div class="input-box">
+          <i class="fa-solid fa-shield-halved"></i>
+          <input type="password" id="confirmPassword" name="confirmPassword"
+                 placeholder="Saisissez à nouveau le mot de passe"
+                 minlength="6" autocomplete="new-password" required>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <i class="fa-solid fa-user-plus"></i>
+        CRÉER MON COMPTE
+      </button>
+
+    </form>
+
+    <div class="login-link">
+      Vous avez déjà un compte ?
+      <a href="connexion.html">Se connecter <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © 2026 Copperbelt Leadvision — Tous droits réservés.
+  </div>
+
+</div>
+
+<script>
+/* =========================================
+   CONFIGURATION API
+========================================= */
+
+// Remplace cette adresse par l'URL réelle de ton service Render.
+const API_BASE = "https://TON-SERVICE.onrender.com";
+
+const REGISTER_URL = `${API_BASE}/api/inscription`;
+
+/* =========================================
+   ELEMENTS DU FORMULAIRE
+========================================= */
+
+const form = document.getElementById("registerForm");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+
+const errorMessage = document.getElementById("errorMessage");
+const successMessage = document.getElementById("successMessage");
+const submitBtn = document.getElementById("submitBtn");
+
+/* =========================================
+   AFFICHAGE DES MESSAGES
+========================================= */
+
+function showError(message) {
+  errorMessage.textContent = message;
+  errorMessage.style.display = "block";
+  successMessage.style.display = "none";
+}
+
+function showSuccess(message) {
+  successMessage.textContent = message;
+  successMessage.style.display = "block";
+  errorMessage.style.display = "none";
+}
+
+/* =========================================
+   INSCRIPTION
+========================================= */
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  errorMessage.style.display = "none";
+  successMessage.style.display = "none";
+
+  // Vérification du mot de passe
+  if (password.value.length < 6) {
+    showError("Le mot de passe doit contenir au moins 6 caractères.");
+    password.focus();
+    return;
+  }
+
+  // Confirmation du mot de passe
+  if (password.value !== confirmPassword.value) {
+    showError("Les deux mots de passe ne correspondent pas.");
+    confirmPassword.focus();
+    return;
+  }
+
+  // Préparation des données
+  const userData = {
+    nom: document.getElementById("nom").value.trim(),
+    postnom: document.getElementById("postnom").value.trim(),
+    email: document.getElementById("email").value.trim().toLowerCase(),
+    service: document.getElementById("service").value,
+    password: password.value
+  };
+
+  // Empêcher les doubles inscriptions
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> INSCRIPTION EN COURS...';
+
+  try {
+
+    const response = await fetch(REGISTER_URL, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify(userData)
+    });
+
+    // Lecture de la réponse serveur
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("Le serveur a retourné une réponse invalide.");
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        result.message ||
+        result.error ||
+        "Impossible de créer votre compte. Veuillez réessayer."
+      );
+    }
+
+    // Vérification de la réponse attendue
+    if (!result.token || !result.user) {
+      throw new Error("Compte créé, mais la réponse du serveur est incomplète. Contactez l'administrateur.");
+    }
+
+    // Conservation de la session
+    sessionStorage.setItem("copperbelt_token", result.token);
+    sessionStorage.setItem("copperbelt_user", JSON.stringify(result.user));
+
+    showSuccess("Votre compte a été créé avec succès ! Vous pouvez maintenant vous connecter.");
+
+    // Réinitialiser le formulaire
+    form.reset();
+
+    submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> COMPTE CRÉÉ';
+
+  } catch (error) {
+
+    console.error("Erreur inscription :", error);
+
+    if (error instanceof TypeError) {
+      showError("Impossible de contacter le serveur. Vérifiez votre connexion Internet et l'adresse de l'API.");
+    } else {
+      showError(error.message || "Une erreur est survenue pendant l'inscription.");
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fa-solid fa-user-plus"></i> CRÉER MON COMPTE';
+
+  }
+
+});
+</script>
+
+</body>
+</html>

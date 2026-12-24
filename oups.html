@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d2133">
+
+  <title>Oups ! Page en cours de développement | Copperbelt Leadvision</title>
+  <meta name="description" content="Cette page n'est pas encore disponible pour le moment. L'équipe de développement travaille dessus.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #0d2133;
+      --navy-light: #163652;
+      --gold: #c5a267;
+      --text-muted: #c2ced8;
+      --radius: 4px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at top right, rgba(197, 162, 103, 0.14), transparent 42%),
+        linear-gradient(160deg, #081724 0%, var(--navy) 55%, var(--navy-light) 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 5%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #ffffff;
+    }
+
+    .logo-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(197, 162, 103, 0.12);
+    }
+
+    .logo-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      line-height: 1.15;
+    }
+
+    .logo-name span {
+      display: block;
+      color: var(--gold);
+      font-size: 9.5px;
+      letter-spacing: 3.6px;
+      margin-top: 3px;
+    }
+
+    .top-phone {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      transition: 0.25s ease;
+    }
+
+    .top-phone:hover {
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .top-phone i {
+      color: var(--gold);
+    }
+
+    main {
+      width: 100%;
+      max-width: 700px;
+      margin: 48px auto;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 8px;
+      padding: clamp(32px, 6vw, 60px) clamp(22px, 5vw, 48px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(197, 162, 103, 0.15);
+      border: 1px solid rgba(197, 162, 103, 0.35);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .icon-ring {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(197, 162, 103, 0.45);
+      background: rgba(197, 162, 103, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 32px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: clamp(14.5px, 1.8vw, 16.5px);
+      line-height: 1.8;
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      transition: 0.25s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 12px;
+      color: #8ea0ae;
+    }
+
+    @media (max-width: 600px) {
+      .top-phone span {
+        display: none;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Logo Copperbelt Leadvision"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="logo-fallback" style="display: none;">CL</div>
+      <div class="logo-name">
+        COPPERBELT
+        <span>LEADVISION</span>
+      </div>
+    </a>
+
+    <a href="https://wa.me/243977256676?text=Bonjour%20Copperbelt%20Leadvision%2C%20je%20souhaite%20avoir%20des%20informations."
+       target="_blank" rel="noopener noreferrer" class="top-phone">
+      <i class="fab fa-whatsapp"></i> <span>+243 977 256 676</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="badge">
+      <i class="fas fa-code"></i> Maintenance &amp; Développement
+    </div>
+
+    <div class="icon-ring">
+      <i class="fas fa-screwdriver-wrench"></i>
+    </div>
+
+    <h1>Oups <span>!</span></h1>
+
+    <p>
+      Cette page n'est pas encore disponible pour le moment. Notre équipe de
+      développement travaille activement dessus — merci de patienter.
+    </p>
+
+    <div class="actions">
+      <a href="index.html" class="btn btn-gold">
+        <i class="fas fa-arrow-left"></i> Retour à l'accueil
+      </a>
+      <a href="https://wa.me/243977256676?text=Bonjour%20Copperbelt%20Leadvision%2C%20j'ai%20vu%20la%20page%20en%20cours%20de%20d%C3%A9veloppement%20et%20je%20souhaite%20vous%20contacter."
+         target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        <i class="fab fa-whatsapp"></i> Contacter sur WhatsApp
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Copperbelt Leadvision. Tous droits réservés.
+  </footer>
+
+</body>
+</html>
