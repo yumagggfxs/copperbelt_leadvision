@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102536">
+  <title>Leadership transformationnel | Copperbelt Leadvision</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #102536;
+      --navy-light: #19394e;
+      --gold: #c5a267;
+      --cream: #f7f6f2;
+      --white: #ffffff;
+      --text: #39454d;
+      --muted: #737d83;
+      --border: #e8e5de;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(197, 162, 103, .25);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo img {
+      width: 49px;
+      height: 49px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: white;
+      display: block;
+    }
+
+    .brand-name {
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: .5px;
+      line-height: 1.3;
+    }
+
+    .brand-name span {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: #e5e9eb;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links .nav-button {
+      padding: 10px 17px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      font-size: 23px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(16,37,54,.96), rgba(16,37,54,.79)),
+        url("images/strategie.jpg") center/cover no-repeat;
+      color: white;
+      padding: 105px 0 100px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(37px, 5vw, 58px);
+      line-height: 1.2;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 690px;
+      color: #e0e5e8;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 23px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+      border: 1px solid var(--gold);
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.3;
+      margin-bottom: 17px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* ACCUEIL */
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .intro-text h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 35px;
+      line-height: 1.3;
+      margin-bottom: 22px;
+    }
+
+    .intro-text p {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .intro-image {
+      min-height: 340px;
+      background:
+        linear-gradient(rgba(16,37,54,.12), rgba(16,37,54,.12)),
+        url("images/leadership.jpg") center/cover no-repeat;
+      border-left: 5px solid var(--gold);
+    }
+
+    /* NOS SERVICES */
+
+    .services-section {
+      background: var(--cream);
+    }
+
+    .services-content {
+      max-width: 850px;
+    }
+
+    .services-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .quote {
+      margin-top: 30px;
+      padding: 25px 28px;
+      background: white;
+      border-left: 4px solid var(--gold);
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      line-height: 1.5;
+    }
+
+    /* PRESTATIONS */
+
+    .prestations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .prestation-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 25px;
+      border: 1px solid var(--border);
+      background: white;
+      transition: .3s;
+    }
+
+    .prestation-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .prestation-number {
+      min-width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .prestation-card h3 {
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .prestation-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* CTA */
+
+    .cta-section {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 39px);
+      margin-bottom: 17px;
+    }
+
+    .cta-section p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #d8e0e4;
+      font-size: 15px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b1c29;
+      color: #c7d0d5;
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-content p {
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: #c7d0d5;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-top: 1px solid rgba(197,162,103,.25);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .intro-image {
+        min-height: 260px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        min-height: 74px;
+      }
+
+      .logo img {
+        width: 43px;
+        height: 43px;
+      }
+
+      .nav-links {
+        top: 74px;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .prestations-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prestation-card {
+        padding: 20px;
+      }
+
+      .quote {
+        font-size: 18px;
+        padding: 20px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+        <div class="logo">
+          <img src="images/logo.png" alt="Logo Copperbelt Leadvision">
+        </div>
+
+        <div class="brand-name">
+          COPPERBELT LEADVISION
+          <span>CONSEIL • STRATÉGIE • LEADERSHIP</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Accueil</a>
+        <a href="nos%20livrables.html">Nos domaines</a>
+        <a href="inscription.html">Créer un compte</a>
+        <a href="connexion.html" class="nav-button">Connexion</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ACCUEIL -->
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Nos domaines d'expertise</div>
+
+          <h1>
+            Leadership <span>transformationnel</span>
+          </h1>
+
+          <p>
+            Le leadership est une force déterminante dans la réalisation
+            des ambitions. Nous accompagnons les dirigeants et les
+            organisations dans le développement d'un leadership capable
+            de conduire le changement et de produire des résultats durables.
+          </p>
+
+          <a href="#prestations" class="btn">
+            Découvrir nos prestations
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section>
+      <div class="container intro-grid">
+
+        <div class="intro-text">
+          <div class="eyebrow">Bienvenue</div>
+
+          <h2>Élevez votre leadership pour atteindre de plus grandes réalisations</h2>
+
+          <p>
+            Toute organisation qui aspire à progresser a besoin d'un
+            leadership solide, éclairé et capable de mobiliser les
+            compétences autour d'une vision commune.
+          </p>
+
+          
+        </div>
+
+        <div class="intro-image" role="img" aria-label="Illustration de la stratégie et du leadership"></div>
+
+      </div>
+    </section>
+
+    <!-- NOS SERVICES -->
+    <section class="services-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Notre accompagnement</div>
+          <h2>Nos services</h2>
+        </div>
+
+        <div class="services-content">
+          
+          <p>
+            Nous travaillons avec les dirigeants d'entreprises  et leurs équipes pour
+            développer la culture du leadership et de l'excellence afin d'améliorer la qualité de la gouvernance et conduire la structure à la hauteur souhaitée.
+            
+          </p>
+
+          <div class="quote">
+            « La réussite et même l'échec de tout dépend essentiellement
+            du leadership. »
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NOS PRESTATIONS -->
+    <section id="prestations">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Ce que nous proposons</div>
+
+          <h2>Nos différentes prestations</h2>
+
+          <p>
+            Découvrez les services à travers lesquels nous contribuons
+            au développement du leadership et à l'amélioration des
+            performances organisationnelles.
+          </p>
+        </div>
+
+        <div class="prestations-grid">
+
+          <article class="prestation-card">
+            <div class="prestation-number">01</div>
+            <div>
+              <h3>Diagnostic institutionnel</h3>
+              <p>
+                Nous faisons un état de lieu de votre entreprise ou organisation à travers une visite physique dans vos lieux de service ou guidée en ligne. Nous produisons ensuite un rapport de diagnostic institutionnel qui englobe état de lieu, recommandations et stratégies. 
+              </p>
+              </p>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">02</div>
+            <div>
+              <h3>Plan de croissance stratégique.</h3>
+              <p>
+                Nous élaborons des plans de croissance qui détaillent des actions qui vous conduisent étape ar étape vers l'accomplissemnet de vos objectifs et ensuite de votre vision. 
+              </>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">03</div>
+            <div>
+              <h3>Plan de developpement institutionnel</h3>
+              <p>
+                Nos experts vous proposent un plan de développement institutionnel qui est un ensemblage d'institutions autour d'une vision commune, chacune poursuivant des objectifs particuliers qui toutes conduisent à la même vision. 
+              </p>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">04</div>
+            <div>
+              <h3>Plan de gouvernance institutionnelle </h3>
+              <p>
+                Grâce au diagnostic institutionnel, nos experts vous proposent un plan de grouvernance de votre structure. Ce plan détaille les différents profils nécessairesires pour le développement de chaque position, un plan de développemnt du capital humain, de renforcement des capacités, les secteurs RH dans lesquels investir et le type d'investissement à y engager ainsi que les logiciels et outils digitaux  pouvant améliorer la qualité de la gouvernance et en conséquence la productivité. 
+              </p>
+            </div>
+          </article>
+
+          <articl class="prestation-card">
+            <div class="prestation-number">05</div>
+            <div>
+              <h3>Formations</h3>
+              <p>
+                Pour améliorer la qualité de votre leadership, nous vous proposons des formations en leadership transformationnel, leadership organisationnel, leadership des affaires, leadership féminin, leadership pastoral, etc.  
+              </p>
+            </div>
+          </articl>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOLLICITER UN SERVICE -->
+    <section class="cta-section">
+      <div class="container">
+
+        <h2>Souhaitez-vous solliciter un service ?</h2>
+
+        <p>
+          Présentez-nous votre besoin. Notre équipe étudiera votre
+          demande afin de vous proposer un accompagnement adapté
+          aux objectifs et aux réalités de votre organisation.
+        </p>
+
+        <a href="formulaire.html" class="btn">
+          Solliciter un service
+          <i class="fas fa-arrow-right"></i>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+
+      <p>
+        © <span id="currentYear"></span> Copperbelt Leadvision.
+        Tous droits réservés.
+      </p>
+
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="nos%20livrables.html">Nos domaines</a>
+        <a href="formulaire.html">Nous contacter</a>
+      </div>
+
+    </div>
+  </footer>
+
+<!-- ==========================================
+     COPPERBELT LEADVISION
+     ASSISTANT VIRTUEL FLOTTANT
+========================================== -->
+
+<style>
+.virtual-assistant-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 100px;
+    z-index: 999999;
+
+    width: 72px;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #19394e, #102536);
+    border: 3px solid #c5a267;
+    border-radius: 50%;
+
+    box-shadow:
+        0 7px 25px rgba(0,0,0,.35),
+        0 0 18px rgba(197,162,103,.35);
+
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease;
+
+    animation: assistantFloat 3s ease-in-out infinite;
+}
+
+/* ICÔNE DU ROBOT */
+
+.virtual-assistant-btn svg {
+    width: 43px;
+    height: 43px;
+
+    fill: none;
+    stroke: #e4c58d;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* EFFET AU SURVOL */
+
+.virtual-assistant-btn:hover {
+    transform: scale(1.12);
+    background: #244c65;
+
+    box-shadow:
+        0 8px 35px rgba(197,162,103,.6);
+}
+
+/* ANNEAU LUMINEUX */
+
+.virtual-assistant-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+
+    border: 2px solid #c5a267;
+    border-radius: 50%;
+
+    pointer-events: none;
+    animation: assistantPulse 2s infinite;
+}
+
+/* ANIMATION FLOTTANTE */
+
+@keyframes assistantFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+/* ANIMATION DE PULSATION */
+
+@keyframes assistantPulse {
+    0% {
+        transform: scale(.9);
+        opacity: .9;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 600px) {
+    .virtual-assistant-btn {
+        width: 63px;
+        height: 63px;
+
+        right: 16px;
+        bottom: 85px;
+    }
+
+    .virtual-assistant-btn svg {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    .virtual-assistant-btn,
+    .virtual-assistant-btn::after {
+        animation: none;
+    }
+}
+</style>
+
+<!-- BOUTON ASSISTANT VIRTUEL -->
+
+<a
+    href="/assistant.html"
+    class="virtual-assistant-btn"
+    aria-label="Ouvrir l'assistant virtuel Copperbelt Leadvision"
+    title="Assistant virtuel"
+>
+
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+
+        <!-- Antenne -->
+        <path d="M24 5v5"/>
+        <circle cx="24" cy="3.5" r="2"
+                fill="#e4c58d"/>
+
+        <!-- Tête du robot -->
+        <rect x="8" y="12"
+              width="32" height="27"
+              rx="9"/>
+
+        <!-- Oreilles -->
+        <path d="M8 21H4v9h4"/>
+        <path d="M40 21h4v9h-4"/>
+
+        <!-- Yeux -->
+        <circle cx="18" cy="23" r="2.5"
+                fill="#e4c58d"/>
+        <circle cx="30" cy="23" r="2.5"
+                fill="#e4c58d"/>
+
+        <!-- Sourire -->
+        <path d="M18 31q6 6 12 0"/>
+
+        <!-- Détails -->
+        <path d="M17 16h14"/>
+
+    </svg>
+
+</a>
+
+<!-- FIN ASSISTANT VIRTUEL -->
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>

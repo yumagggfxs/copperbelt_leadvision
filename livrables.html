@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nos domaines d'expertise | Copperbelt Leadvision</title>
+<meta name="description" content="Découvrez les six domaines d'expertise de Copperbelt Leadvision : leadership, management, peacebuilding, stratégie corporate, gouvernance minière et investissement.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --navy:#102536;
+  --navy2:#19394e;
+  --gold:#c5a267;
+  --cream:#f7f6f2;
+  --white:#fff;
+  --text:#354553;
+  --muted:#78848e;
+  --border:#e9e9e5;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:white;
+  line-height:1.7;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:min(1160px,92%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header {
+  background:var(--navy);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  color:white;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.navbar {
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  background:white;
+  border-radius:50%;
+  padding:3px;
+}
+
+.brand-text strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  color:white;
+  line-height:1.3;
+}
+
+.brand-text span {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:27px;
+}
+
+.nav-links a {
+  color:#e0e6eb;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color:var(--gold);
+}
+
+.nav-contact {
+  border:1px solid var(--gold);
+  padding:10px 17px;
+  border-radius:5px;
+  color:var(--gold)!important;
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  background:none;
+  color:white;
+  font-size:23px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    linear-gradient(100deg,rgba(9,24,39,.96),rgba(16,42,64,.86)),
+    url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85') center/cover;
+  padding:100px 0 95px;
+  color:white;
+}
+
+.hero-content {
+  max-width:790px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  margin-bottom:19px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(39px,5.5vw,62px);
+  line-height:1.17;
+  margin-bottom:23px;
+}
+
+.hero h1 span {
+  color:var(--gold);
+}
+
+.hero p {
+  max-width:680px;
+  color:#d5dfe6;
+  font-size:15px;
+  line-height:1.9;
+}
+
+.hero-line {
+  width:65px;
+  height:3px;
+  background:var(--gold);
+  margin-top:30px;
+}
+
+/* INTRO */
+
+.intro {
+  padding:75px 0 60px;
+  text-align:center;
+}
+
+.section-label {
+  color:#a68143;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,41px);
+  color:var(--navy);
+  line-height:1.3;
+  margin-bottom:17px;
+}
+
+.intro p {
+  max-width:780px;
+  margin:auto;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+/* DOMAINES */
+
+.domains {
+  padding:25px 0 90px;
+  background:var(--cream);
+}
+
+.domains-heading {
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 43px;
+}
+
+.domains-heading p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.domain-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+
+.domain-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:34px 32px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  transition:.3s;
+  overflow:hidden;
+}
+
+.domain-card::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:3px;
+  background:var(--gold);
+  transition:.3s;
+}
+
+.domain-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(16,37,54,.08);
+  border-color:#ded5c4;
+}
+
+.domain-card:hover::before {
+  width:100%;
+}
+
+.domain-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+
+.domain-icon {
+  width:54px;
+  height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:6px;
+  background:#f5f0e6;
+  color:#9d7b43;
+  font-size:21px;
+}
+
+.domain-number {
+  color:#c3ad88;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.domain-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  line-height:1.35;
+  color:var(--navy);
+  margin-bottom:18px;
+}
+
+.quote {
+  padding:14px 17px;
+  background:#f8f7f3;
+  border-left:3px solid var(--gold);
+  margin-bottom:20px;
+}
+
+.quote p {
+  color:#856c43;
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  font-style:italic;
+  line-height:1.6;
+}
+
+.domain-description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin-bottom:25px;
+  flex:1;
+}
+
+.domain-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:17px;
+  border-top:1px solid var(--border);
+  color:var(--navy);
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.domain-link i {
+  color:var(--gold);
+  transition:.2s;
+}
+
+.domain-link:hover {
+  color:#a17a3d;
+}
+
+.domain-link:hover i {
+  transform:translateX(5px);
+}
+
+/* MESSAGE FINAL */
+
+.closing {
+  background:var(--navy);
+  color:white;
+  padding:75px 0;
+  text-align:center;
+}
+
+.closing h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,39px);
+  line-height:1.3;
+  margin-bottom:17px;
+}
+
+.closing h2 span {
+  color:var(--gold);
+}
+
+.closing p {
+  max-width:700px;
+  margin:0 auto 27px;
+  color:#d1dce4;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.contact-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 23px;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:5px;
+  font-size:13px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.contact-btn:hover {
+  background:#d7b779;
+  transform:translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+  background:#091827;
+  color:#c6d0d8;
+  padding:43px 0 20px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:30px;
+}
+
+.footer-brand {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  color:white;
+  margin-bottom:13px;
+}
+
+.footer-grid p {
+  max-width:350px;
+  color:#aebbc5;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.footer-grid h4 {
+  color:white;
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.footer-links {
+  display:grid;
+  gap:10px;
+}
+
+.footer-links a {
+  color:#b5c0c8;
+  font-size:12px;
+  transition:.2s;
+}
+
+.footer-links a:hover {
+  color:var(--gold);
+}
+
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,.1);
+  padding-top:19px;
+  text-align:center;
+  color:#85939e;
+  font-size:11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .nav-links {
+    gap:15px;
+  }
+}
+
+@media(max-width:700px) {
+  .navbar {
+    min-height:72px;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    right:0;
+    background:var(--navy);
+    flex-direction:column;
+    align-items:stretch;
+    padding:15px 5% 22px;
+    gap:0;
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .nav-links a {
+    padding:13px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+
+  .nav-contact {
+    margin-top:12px;
+    text-align:center;
+  }
+
+  .hero {
+    padding:75px 0;
+  }
+
+  .hero p {
+    font-size:14px;
+  }
+
+  .intro {
+    padding:60px 0 45px;
+  }
+
+  .domains {
+    padding:20px 0 65px;
+  }
+
+  .domain-grid {
+    grid-template-columns:1fr;
+    gap:17px;
+  }
+
+  .domain-card {
+    padding:27px 23px;
+  }
+
+  .domain-card h3 {
+    font-size:21px;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  .closing {
+    padding:60px 0;
+  }
+}
+
+@media(max-width:380px) {
+  .brand-text strong {
+    font-size:15px;
+  }
+
+  .brand img {
+    width:42px;
+    height:42px;
+  }
+
+  .hero h1 {
+    font-size:35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="container navbar">
+
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Copperbelt Leadvision">
+      <div class="brand-text">
+        <strong>Copperbelt Leadvision</strong>
+        <span>Leadership • Stratégies</span>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+      <a href="nos livrables.html" class="active">Nos domaines</a>
+      <a href="inscription.html">Créer un compte</a>
+      <a href="index.html#contact" class="nav-contact">Nous contacter</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container">
+
+    <div class="hero-content">
+
+      <div class="eyebrow">Nos domaines d'expertise</div>
+
+      <h1>
+        Le leadership qui inspire.<br>
+        <span>La stratégie qui transforme.</span>
+      </h1>
+
+      <p>
+        Nous mettons notre expertise au service des personnes,
+        des entreprises et des institutions qui ambitionnent
+        d'aller plus loin. À travers nos différents domaines d'intervention,
+        nous apportons des conseils, des stratégies et un accompagnement
+        adaptés aux défis de notre environnement.
+      </p>
+
+      <div class="hero-line"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+  <div class="container">
+
+    <div class="section-label">Notre champ d'intervention</div>
+
+    <h2 class="section-title">
+      Nos domaines pour d'accompagnement.<br>
+      
+    </h2>
+
+    <p>
+      La réussite durable exige une vision claire, un leadership solide
+      et des stratégies adaptées. Copperbelt Leadvision intervient
+      dans six domaines complémentaires pour vous aider à mieux diriger,
+      mieux gérer, construire des relations solides et concrétiser
+      vos ambitions professionnelles et institutionnelles.
+    </p>
+
+  </div>
+</section>
+
+<!-- SIX DOMAINES -->
+
+<section class="domains">
+  <div class="container">
+
+    <div class="domains-heading">
+      <div class="section-label">Nos expertises</div>
+      <h2 class="section-title">Ce que nous faisons</h2>
+      <p>
+        Découvrez nos domaines d'expertise et les solutions
+        que nous mettons à votre disposition.
+      </p>
+    </div>
+
+    <div class="domain-grid">
+
+      <!-- 01 LEADERSHIP -->
+
+      <article class="domain-card">
+
+        <div class="domain-top">
+          <div class="domain-icon">
+            <i class="fa-solid fa-chess-king"></i>
+          </div>
+          <span class="domain-number">01 / 06</span>
+        </div>
+
+        <h3>Leadership transformationnel</h3>
+
+        <div class="quote">
+          <p>« La réussite, tout comme l'échec de tout, dépend essentiellement du leadership. »</p>
+        </div>
+
+        <p class="domain-description">
+        Nous contribuons de manière technique et significative à élever le niveau de votre leadership afin de vous rendre apte à de plus grandes réalisations.
+        </p>
+
+        <a href="leadership-transformationnel.html" class="domain-link">
+          Découvrir nos livrables
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </article>
+
+      <!-- 02 MANAGEMENT -->
+
+      <article class="domain-card">
+
+        <div class="domain-top">
+          <div class="domain-icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <span class="domain-number">02 / 06</span>
+        </div>
+
+        <h3>Management des entreprises</h3>
+
+        <div class="quote">
+          <p>« Des ressources se dissipent faute d'un management éclairé. »</p>
+        </div>
+
+        <p class="domain-description">
+          Grâce à nos conseils et stratégies, nous vous aidons
+          à devenir des cadres capables de naviguer dans des situations
+          complexes et de conduire vers les résultats.
+          Nous partageons des principes de gestion adaptés aux réalités
+          des entreprises d'aujourd'hui, ainsi que des règles administratives
+          et des outils qui contribuent à faire de vous des cadres exceptionnels.
+        </p>
+
+        <a href="management-entreprises.html" class="domain-link">
+          Découvrir nos livrables
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </article>
+
+      <!-- 03 PEACEBUILDING -->
+
+      <article class="domain-card">
+
+        <div class="domain-top">
+          <div class="domain-icon">
+            <i class="fa-solid fa-handshake-angle"></i>
+          </div>
+          <span class="domain-number">03 / 06</span>
+        </div>
+
+        <h3>Résolution des conflits et peacebuilding</h3>
+
+        <div class="quote">
+          <p>« La paix, c'est le pain et le pain, c'est la paix. »</p>
+        </div>
+
+        <p class="domain-description">
+          Nous faisons de vous des leaders capables d'imposer la paix dans tout environnement; gage de grandes productivités. 
+
+        </p>
+
+        <a href="resolution-conflits.html" class="domain-link">
+          Découvrir nos livrables
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </article>
+
+      <!-- 04 CORPORATE -->
+
+      <article class="domain-card">
+
+        <div class="domain-top">
+          <div class="domain-icon">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <span class="domain-number">04 / 06</span>
+        </div>
+
+        <h3>Stratégies corporate</h3>
+
+        <div class="quote">
+          <p>« Une réussite permanente résulte d'une amélioration permanente. »</p>
+        </div>
+
+        <p class="domain-description">
+          Nos experts vous donnent des conseils et stratégies qui vous permettent de vous améliorer jour après jour dans votre vie d'affaires, en Entreprise et même en société. Nous travaillons votre image de manière à élargir votre cercle d'influence, ce qui vous permet de gagner plus de visibilité, plus de partenaires, plus de clients, etc. 
+            
+        </p>
+
+        <a href="strategies-corporate.html" class="domain-link">
+          Découvrir nos livrables
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </article>
+
+      <!-- 05 GOUVERNANCE MINIERE -->
+
+      <article class="domain-card">
+
+        <div class="domain-top">
+          <div class="domain-icon">
+            <i class="fa-solid fa-mountain-sun"></i>
+          </div>
+          <span class="domain-number">05 / 06</span>
+        </div>
+
+        <h3>Gouvernance minière</h3>
+
+        <div class="quote">
+          <p>« Ressources naturelles : malédiction ou bénédiction ? »</p>
+        </div>
+
+        <p class="domain-description">
+        Nous accomoagnons vos projets miniers à travers un plan de gouvernance mutuellement bénéfique et dont l'impact sur la paix et le développement est durable.
+        </p>
+
+        <a href="gouvernance-miniere.html" class="domain-link">
+          Découvrir nos livrables
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </article>
+
+      <!-- 06 PARTENARIATS -->
+
+      <article class="domain-card">
+
+        <div class="domain-top">
+          <div class="domain-icon">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <span class="domain-number">06 / 06</span>
+        </div>
+
+        <h3>Partenariats et investissement</h3>
+
+        <div class="quote">
+          <p>« Un carnet d'adresses riche vaut la richesse elle-même. »</p>
+        </div>
+
+        <p class="domain-description">
+          Nous travaillons votre image et organisons votre structure extérieure et intérieure afin de vous rendre attractif aux partenaires. Nous vous introduidons et vous connectons à des réseaux de partenaires nationaux et internationaux dans des secteurs à forts potentiels économiques et de développement. 
+        
+        </p>
+
+        <a href="partenariats-investissement.html" class="domain-link">
+          Découvrir nos livrables
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+
+<section class="closing">
+  <div class="container">
+
+    <div class="section-label">Copperbelt Leadvision</div>
+
+    <h2>
+      Votre ambition mérite<br>
+      <span>une stratégie à sa hauteur.</span>
+    </h2>
+
+    <p>
+      Que vous soyez entrepreneur, dirigeant d'entreprise,
+      responsable institutionnel ou porteur de projet,
+      nous sommes disposés à étudier vos besoins et à vous proposer
+      un accompagnement adapté à vos objectifs.
+    </p>
+
+    <a href="tel:+243977256676" class="contact-btn">
+      Échangeons sur votre projet
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand">Copperbelt Leadvision</div>
+        <p>
+          Bureau de consultance en leadership et stratégies. Nous accompagnons nos partenaires dans leur passage de la vision à la réalisation.
+        </p>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="nos livrables.html">Nos domaines d'expertise</a>
+          <a href="inscription.html">Créer un compte</a>
+          <a href="connexion.html">Se connecter</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Nous contacter</h4>
+        <div class="footer-links">
+          <a href="tel:+243977256676">
+            <i class="fa-solid fa-phone"></i> +243 977 256 676
+          </a>
+
+          <a href="https://wa.me/243977256676" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Copperbelt Leadvision — Tous droits réservés.
+    </div>
+
+  </div>
+</footer>
+
+<!-- ==========================================
+     COPPERBELT LEADVISION
+     ASSISTANT VIRTUEL FLOTTANT
+========================================== -->
+
+<style>
+.virtual-assistant-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 100px;
+    z-index: 999999;
+
+    width: 72px;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #19394e, #102536);
+    border: 3px solid #c5a267;
+    border-radius: 50%;
+
+    box-shadow:
+        0 7px 25px rgba(0,0,0,.35),
+        0 0 18px rgba(197,162,103,.35);
+
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease;
+
+    animation: assistantFloat 3s ease-in-out infinite;
+}
+
+/* ICÔNE DU ROBOT */
+
+.virtual-assistant-btn svg {
+    width: 43px;
+    height: 43px;
+
+    fill: none;
+    stroke: #e4c58d;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* EFFET AU SURVOL */
+
+.virtual-assistant-btn:hover {
+    transform: scale(1.12);
+    background: #244c65;
+
+    box-shadow:
+        0 8px 35px rgba(197,162,103,.6);
+}
+
+/* ANNEAU LUMINEUX */
+
+.virtual-assistant-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+
+    border: 2px solid #c5a267;
+    border-radius: 50%;
+
+    pointer-events: none;
+    animation: assistantPulse 2s infinite;
+}
+
+/* ANIMATION FLOTTANTE */
+
+@keyframes assistantFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+/* ANIMATION DE PULSATION */
+
+@keyframes assistantPulse {
+    0% {
+        transform: scale(.9);
+        opacity: .9;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 600px) {
+    .virtual-assistant-btn {
+        width: 63px;
+        height: 63px;
+
+        right: 16px;
+        bottom: 85px;
+    }
+
+    .virtual-assistant-btn svg {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    .virtual-assistant-btn,
+    .virtual-assistant-btn::after {
+        animation: none;
+    }
+}
+</style>
+
+<!-- BOUTON ASSISTANT VIRTUEL -->
+
+<a
+    href="/assistant.html"
+    class="virtual-assistant-btn"
+    aria-label="Ouvrir l'assistant virtuel Copperbelt Leadvision"
+    title="Assistant virtuel"
+>
+
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+
+        <!-- Antenne -->
+        <path d="M24 5v5"/>
+        <circle cx="24" cy="3.5" r="2"
+                fill="#e4c58d"/>
+
+        <!-- Tête du robot -->
+        <rect x="8" y="12"
+              width="32" height="27"
+              rx="9"/>
+
+        <!-- Oreilles -->
+        <path d="M8 21H4v9h4"/>
+        <path d="M40 21h4v9h-4"/>
+
+        <!-- Yeux -->
+        <circle cx="18" cy="23" r="2.5"
+                fill="#e4c58d"/>
+        <circle cx="30" cy="23" r="2.5"
+                fill="#e4c58d"/>
+
+        <!-- Sourire -->
+        <path d="M18 31q6 6 12 0"/>
+
+        <!-- Détails -->
+        <path d="M17 16h14"/>
+
+    </svg>
+
+</a>
+
+<!-- FIN ASSISTANT VIRTUEL -->
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+
+  const isOpen = navLinks.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", isOpen);
+
+  menuToggle.innerHTML = isOpen
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", function() {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+  });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102536">
+
+  <title>Solliciter un service | Copperbelt Leadvision</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #102536;
+      --navy-light: #19394e;
+      --gold: #c5a267;
+      --cream: #f7f6f2;
+      --white: #ffffff;
+      --text: #39454d;
+      --muted: #737d83;
+      --border: #e3e5e5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--navy);
+      color: white;
+      border-bottom: 1px solid rgba(197,162,103,.3);
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    .navbar {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: white;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      line-height: 1.3;
+    }
+
+    .brand-name span {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .back-link {
+      color: #e5e9eb;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+    }
+
+    .back-link i {
+      margin-right: 7px;
+    }
+
+    /* PAGE */
+
+    .page {
+      padding: 65px 0 80px;
+    }
+
+    .page-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 38px;
+    }
+
+    .eyebrow {
+      color: #a17d43;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .page-heading h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 45px);
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* FORM CARD */
+
+    .form-card {
+      max-width: 760px;
+      margin: auto;
+      background: var(--white);
+      padding: 42px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(16,37,54,.06);
+    }
+
+    .form-title {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 27px;
+    }
+
+    .form-title h2 {
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .form-title p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    label span {
+      color: #b24a40;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 51px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      border-radius: 0;
+      transition: .25s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197,162,103,.12);
+    }
+
+    input::placeholder {
+      color: #a0a7ab;
+    }
+
+    .form-note {
+      margin-top: 22px;
+      padding: 15px;
+      background: var(--cream);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .form-note i {
+      color: #a17d43;
+      margin-top: 3px;
+    }
+
+    /* BUTTON */
+
+    .submit-btn {
+      width: 100%;
+      min-height: 54px;
+      border: 1px solid var(--gold);
+      background: var(--navy);
+      color: white;
+      margin-top: 25px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .submit-btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .status-message {
+      display: none;
+      padding: 13px 15px;
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .status-message.success {
+      display: block;
+      background: #edf7ef;
+      color: #27643b;
+      border: 1px solid #c8e5ce;
+    }
+
+    .status-message.error {
+      display: block;
+      background: #fff0ee;
+      color: #a33a30;
+      border: 1px solid #f0cbc6;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b1c29;
+      color: #c7d0d5;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 12px;
+    }
+
+    @media(max-width: 650px) {
+      .navbar {
+        min-height: 72px;
+      }
+
+      .brand-name {
+        font-size: 12px;
+      }
+
+      .brand-name span {
+        font-size: 8px;
+      }
+
+      .logo img {
+        width: 42px;
+        height: 42px;
+      }
+
+      .back-link {
+        font-size: 11px;
+      }
+
+      .page {
+        padding: 45px 0 55px;
+      }
+
+      .form-card {
+        padding: 25px 19px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+        <div class="logo">
+          <img src="images/logo.png" alt="Copperbelt Leadvision">
+        </div>
+
+        <div class="brand-name">
+          COPPERBELT LEADVISION
+          <span>CONSEIL • STRATÉGIE • LEADERSHIP</span>
+        </div>
+      </a>
+
+      <a href="leadership-transformationnel.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        Retour
+      </a>
+
+    </div>
+  </header>
+
+  <main class="page">
+
+    <div class="container">
+
+      <div class="page-heading">
+        <div class="eyebrow">Entrer en contact avec notre équipe</div>
+
+        <h1>Solliciter un service</h1>
+
+        <p>
+          Remplissez le formulaire ci-dessous en précisant vos coordonnées
+          et le service qui vous intéresse. Notre équipe recevra votre
+          demande et pourra vous contacter.
+        </p>
+      </div>
+
+      <div class="form-card">
+
+        <div class="form-title">
+          <h2>Formulaire de demande</h2>
+          <p>Veuillez renseigner correctement les informations demandées.</p>
+        </div>
+
+        <form
+          id="serviceForm"
+          action="https://formsubmit.co/binbitangaloomar@gmail.com"
+          method="POST"
+        >
+
+          <!-- CONFIGURATION DE L'ENVOI -->
+          <input type="hidden" name="_subject" value="Nouvelle demande de service - Copperbelt Leadvision">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="true">
+
+          <!-- Protection anti-spam -->
+          <input
+            type="text"
+            name="_honey"
+            style="display:none"
+            tabindex="-1"
+            autocomplete="off"
+          >
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="nom">Nom <span>*</span></label>
+              <input
+                type="text"
+                id="nom"
+                name="Nom"
+                placeholder="Votre nom"
+                autocomplete="family-name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="postnom">Postnom <span>*</span></label>
+              <input
+                type="text"
+                id="postnom"
+                name="Postnom"
+                placeholder="Votre postnom"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="telephone">Numéro de téléphone <span>*</span></label>
+              <input
+                type="tel"
+                id="telephone"
+                name="Téléphone"
+                placeholder="+243 ..."
+                autocomplete="tel"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="email">Adresse e-mail <span>*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="E-mail du demandeur"
+                placeholder="exemple@email.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="form-group full">
+              <label for="service">Service souhaité <span>*</span></label>
+
+              <select id="service" name="Service sollicité" required>
+                <option value="">-- Sélectionnez un service --</option>
+                <option value="Diagnostic du leadership">
+                  Diagnostic du leadership
+                </option>
+                <option value="Développement de la vision stratégique">
+                  Développement de la vision stratégique
+                </option>
+                <option value="Formation en leadership">
+                  Formation en leadership
+                </option>
+                <option value="Mobilisation et gestion des équipes">
+                  Mobilisation et gestion des équipes
+                </option>
+                <option value="Accompagnement du changement">
+                  Accompagnement du changement
+                </option>
+                <option value="Plans de développement institutionnel">
+                  Plans de développement institutionnel
+                </option>
+              </select>
+            </div>
+
+          </div>
+          
+<!-- ==========================================
+     COPPERBELT LEADVISION
+     ASSISTANT VIRTUEL FLOTTANT
+========================================== -->
+
+<style>
+.virtual-assistant-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 100px;
+    z-index: 999999;
+
+    width: 72px;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #19394e, #102536);
+    border: 3px solid #c5a267;
+    border-radius: 50%;
+
+    box-shadow:
+        0 7px 25px rgba(0,0,0,.35),
+        0 0 18px rgba(197,162,103,.35);
+
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease;
+
+    animation: assistantFloat 3s ease-in-out infinite;
+}
+
+/* ICÔNE DU ROBOT */
+
+.virtual-assistant-btn svg {
+    width: 43px;
+    height: 43px;
+
+    fill: none;
+    stroke: #e4c58d;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* EFFET AU SURVOL */
+
+.virtual-assistant-btn:hover {
+    transform: scale(1.12);
+    background: #244c65;
+
+    box-shadow:
+        0 8px 35px rgba(197,162,103,.6);
+}
+
+/* ANNEAU LUMINEUX */
+
+.virtual-assistant-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+
+    border: 2px solid #c5a267;
+    border-radius: 50%;
+
+    pointer-events: none;
+    animation: assistantPulse 2s infinite;
+}
+
+/* ANIMATION FLOTTANTE */
+
+@keyframes assistantFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+/* ANIMATION DE PULSATION */
+
+@keyframes assistantPulse {
+    0% {
+        transform: scale(.9);
+        opacity: .9;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 600px) {
+    .virtual-assistant-btn {
+        width: 63px;
+        height: 63px;
+
+        right: 16px;
+        bottom: 85px;
+    }
+
+    .virtual-assistant-btn svg {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    .virtual-assistant-btn,
+    .virtual-assistant-btn::after {
+        animation: none;
+    }
+}
+</style>
+
+<!-- BOUTON ASSISTANT VIRTUEL -->
+
+<a
+    href="/assistant.html"
+    class="virtual-assistant-btn"
+    aria-label="Ouvrir l'assistant virtuel Copperbelt Leadvision"
+    title="Assistant virtuel"
+>
+
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+
+        <!-- Antenne -->
+        <path d="M24 5v5"/>
+        <circle cx="24" cy="3.5" r="2"
+                fill="#e4c58d"/>
+
+        <!-- Tête du robot -->
+        <rect x="8" y="12"
+              width="32" height="27"
+              rx="9"/>
+
+        <!-- Oreilles -->
+        <path d="M8 21H4v9h4"/>
+        <path d="M40 21h4v9h-4"/>
+
+        <!-- Yeux -->
+        <circle cx="18" cy="23" r="2.5"
+                fill="#e4c58d"/>
+        <circle cx="30" cy="23" r="2.5"
+                fill="#e4c58d"/>
+
+        <!-- Sourire -->
+        <path d="M18 31q6 6 12 0"/>
+
+        <!-- Détails -->
+        <path d="M17 16h14"/>
+
+    </svg>
+
+</a>
+
+<!-- FIN ASSISTANT VIRTUEL -->
+
+          <div class="form-note">
+            <i class="fas fa-lock"></i>
+            <p>
+              Les informations fournies sont destinées au traitement
+              de votre demande par Copperbelt Leadvision.
+            </p>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <i class="fas fa-paper-plane"></i>
+            Envoyer ma demande
+          </button>
+
+          <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="currentYear"></span> Copperbelt Leadvision.
+      Tous droits réservés.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    const form = document.getElementById("serviceForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMessage = document.getElementById("statusMessage");
+
+    form.addEventListener("submit", function () {
+      if (!form.checkValidity()) {
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML =
+        '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+      statusMessage.className = "status-message";
+      statusMessage.textContent = "";
+    });
+  </script>
+
+</body>
+</html>

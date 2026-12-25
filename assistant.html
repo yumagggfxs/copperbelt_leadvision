@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102536">
+
+<title>Copperbelt Leadvision AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --navy: #102536;
+  --navy-light: #19394e;
+  --gold: #c5a267;
+  --cream: #f7f6f2;
+  --white: #ffffff;
+  --text: #263746;
+  --muted: #84919a;
+  --border: #e8e9e9;
+  --green: #239b69;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* PAGE DE PRÉSENTATION */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.page-content {
+  max-width: 700px;
+}
+
+.logo-circle {
+  width: 95px;
+  height: 95px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 3px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 35px;
+}
+
+.page h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 48px);
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.page p {
+  color: #687680;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.open-main-chat {
+  background: var(--navy);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-main-chat:hover {
+  background: var(--navy-light);
+  transform: translateY(-2px);
+}
+
+/* BOUTON FLOTTANT */
+
+.chat-launcher {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 65px;
+  height: 65px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 8px 30px rgba(16,37,54,.25);
+  transition: .3s;
+}
+
+.chat-launcher:hover {
+  transform: scale(1.07);
+}
+
+.launcher-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  background: #25c481;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+/* FENÊTRE DE DISCUSSION */
+
+.chat-window {
+  position: fixed;
+  right: 25px;
+  bottom: 105px;
+  width: 390px;
+  height: min(620px, calc(100vh - 130px));
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  z-index: 999;
+  box-shadow: 0 15px 55px rgba(16,37,54,.20);
+  border: 1px solid #e5e5e5;
+}
+
+.chat-window.active {
+  display: flex;
+  animation: chatOpen .25s ease;
+}
+
+@keyframes chatOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* EN-TÊTE */
+
+.chat-header {
+  background: var(--navy);
+  color: white;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.assistant-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.assistant-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: white;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  border: 2px solid var(--gold);
+}
+
+.assistant-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.assistant-status {
+  color: #b8d8c9;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.header-actions button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  background: rgba(255,255,255,.10);
+  cursor: pointer;
+}
+
+.header-actions button:hover {
+  background: rgba(255,255,255,.2);
+}
+
+/* MESSAGES */
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 14px;
+  background: #fafbfc;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  display: flex;
+  gap: 8px;
+  max-width: 92%;
+  align-items: flex-end;
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message.assistant {
+  align-self: flex-start;
+}
+
+.message-avatar {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.message.user .message-avatar {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.message-content {
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.message.assistant .message-content {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 3px;
+}
+
+.message.user .message-content {
+  background: var(--navy);
+  color: white;
+  border-bottom-right-radius: 3px;
+}
+
+.message-time {
+  display: block;
+  font-size: 10px;
+  opacity: .6;
+  margin-top: 5px;
+  text-align: right;
+}
+
+/* SUGGESTIONS */
+
+.quick-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0 14px 12px;
+  background: #fafbfc;
+}
+
+.quick-question {
+  border: 1px solid #dce1e4;
+  background: white;
+  color: var(--navy);
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.quick-question:hover {
+  border-color: var(--gold);
+  background: #fcf8ef;
+}
+
+/* INDICATEUR DE SAISIE */
+
+.typing {
+  display: none;
+  padding: 5px 14px 12px;
+  background: #fafbfc;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.typing.active {
+  display: block;
+}
+
+.typing span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: typing 1s infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: .4s;
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+
+/* ZONE DE SAISIE */
+
+.chat-input-area {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-row textarea {
+  flex: 1;
+  resize: none;
+  min-height: 43px;
+  max-height: 100px;
+  border: 1px solid #dfe3e5;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.input-row textarea:focus {
+  border-color: var(--gold);
+}
+
+.send-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.send-button:hover {
+  background: var(--navy-light);
+}
+
+.send-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.chat-footer {
+  text-align: center;
+  color: #98a2a9;
+  font-size: 9px;
+  margin-top: 9px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 500px) {
+  .chat-window {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+  }
+
+  .chat-launcher {
+    bottom: 18px;
+    right: 18px;
+  }
+
+  .chat-window.active {
+    z-index: 2000;
+  }
+
+  .page {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+  <div class="page-content">
+    <div class="logo-circle">
+      <i class="fa-solid fa-brain"></i>
+    </div>
+
+    <h1>Copperbelt Leadvision AI</h1>
+
+    <p>
+      Votre assistant intelligent, disponible pour vous orienter,
+      répondre à vos premières questions et vous accompagner
+      dans la découverte de nos services.
+    </p>
+
+    <button class="open-main-chat" onclick="openChat()">
+      <i class="fa-regular fa-comments"></i>
+      Discuter avec notre assistant
+    </button>
+  </div>
+</main>
+
+<button class="chat-launcher"
+        id="chatLauncher"
+        onclick="toggleChat()"
+        aria-label="Ouvrir l'assistant">
+  <i class="fa-solid fa-comments"></i>
+  <span class="launcher-dot"></span>
+</button>
+
+<section class="chat-window" id="chatWindow">
+
+  <header class="chat-header">
+    <div class="assistant-profile">
+      <div class="assistant-avatar">
+        <i class="fa-solid fa-brain"></i>
+      </div>
+
+      <div>
+        <div class="assistant-name">Copperbelt Leadvision AI</div>
+        <div class="assistant-status">
+          <i class="fa-solid fa-circle"></i>
+          Assistant intelligent
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button onclick="resetChat()" title="Nouvelle conversation">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+
+      <button onclick="closeChat()" title="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="message assistant">
+      <div class="message-avatar">
+        <i class="fa-solid fa-brain"></i>
+      </div>
+
+      <div class="message-content">
+        Bonjour et bienvenue chez <strong>Copperbelt Leadvision</strong> !
+
+        Je suis votre assistant virtuel. Je peux vous renseigner
+        sur nos domaines d'expertise, nos services et les possibilités
+        d'accompagnement.
+
+        <br><br>
+        Comment puis-je vous aider aujourd'hui ?
+
+        <span class="message-time">Maintenant</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-questions" id="quickQuestions">
+    <button class="quick-question"
+      onclick="sendQuickQuestion('Quels sont vos services ?')">
+      Nos services
+    </button>
+
+    <button class="quick-question"
+      onclick="sendQuickQuestion('Je cherche un accompagnement professionnel.')">
+      Accompagnement
+    </button>
+
+    <button class="quick-question"
+      onclick="sendQuickQuestion('Je souhaite investir.')">
+      Investissement
+    </button>
+
+    <button class="quick-question"
+      onclick="sendQuickQuestion('Je souhaite parler à un responsable.')">
+      Responsable
+    </button>
+  </div>
+
+  <div class="typing" id="typingIndicator">
+    L'assistant réfléchit
+    <span></span><span></span><span></span>
+  </div>
+
+  <footer class="chat-input-area">
+    <div class="input-row">
+      <textarea
+        id="userMessage"
+        placeholder="Écrivez votre message..."
+        rows="1"
+        maxlength="4000"
+        aria-label="Votre message"></textarea>
+
+      <button class="send-button"
+        id="sendButton"
+        onclick="sendMessage()"
+        aria-label="Envoyer le message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+
+    <div class="chat-footer">
+      Assistant intelligent · Les situations critiques
+      nécessitent une aide humaine.
+    </div>
+  </footer>
+</section>
+
+<script>
+
+/* =========================================================
+   1. CONFIGURATION DU SERVEUR
+========================================================= */
+
+// IMPORTANT : indique ici l'adresse réelle de ton backend Render.
+// Ne mets PAS ta clé API OpenAI dans ce fichier HTML.
+
+const AI_BACKEND_URL = "https://copperbelt-back-end-2.onrender.com/api/assistant/chat";
+
+/* =========================================================
+   2. IDENTITÉ DE L'ASSISTANT
+========================================================= */
+
+const AI_IDENTITY = `
+Tu es Copperbelt Leadvision AI, l'assistant virtuel officiel
+du cabinet Copperbelt Leadvision.
+
+Tu accueilles les visiteurs avec professionnalisme et courtoisie.
+
+DOMAINES D'EXPERTISE :
+
+1. Leadership transformationnel.
+2. Management des entreprises.
+3. Résolution des conflits et peacebuilding.
+4. Stratégies corporate.
+5. Gouvernance minière.
+6. Partenariats et investissement.
+
+MISSION :
+
+- Présenter les services du cabinet.
+- Comprendre les besoins des visiteurs.
+- Conseiller et orienter les entrepreneurs.
+- Accompagner les organisations dans leur réflexion stratégique.
+- Répondre aux questions sur les domaines d'expertise.
+- Encourager les visiteurs à contacter le cabinet.
+
+CLIENTÈLE :
+
+Entrepreneurs, entreprises, associations, ONG,
+églises, institutions et organisations.
+
+PHILOSOPHIE :
+
+"Les idées les plus brillantes du monde sont nulles et
+sans valeur si elles ne sont pas accompagnées d'un
+Leadership à la hauteur et des stratégies compatibles."
+
+CONTACT :
+
+WhatsApp : +243 977 256 676
+Lien : https://wa.me/243977256676
+
+RÈGLES :
+
+- Réponds dans la langue du visiteur.
+- Donne des réponses naturelles, intelligentes et précises.
+- Ne fabrique jamais de tarifs, de contrats ou de partenariats.
+- Ne prétends jamais avoir contacté un responsable.
+- Pour une urgence vitale, recommande immédiatement
+  les services de secours locaux ou une aide humaine.
+- Tu ne peux pas appeler les secours.
+`;
+
+
+/* =========================================================
+   3. ÉLÉMENTS HTML
+========================================================= */
+
+const chatWindow = document.getElementById("chatWindow");
+const chatMessages = document.getElementById("chatMessages");
+const userMessage = document.getElementById("userMessage");
+const typingIndicator = document.getElementById("typingIndicator");
+const sendButton = document.getElementById("sendButton");
+const quickQuestions = document.getElementById("quickQuestions");
+
+let isWaiting = false;
+let conversationHistory = [];
+
+
+/* =========================================================
+   4. OUVRIR ET FERMER LE CHAT
+========================================================= */
+
+function openChat() {
+    if (!chatWindow) return;
+
+    chatWindow.classList.add("active");
+    userMessage?.focus();
+}
+
+function closeChat() {
+    chatWindow?.classList.remove("active");
+}
+
+function toggleChat() {
+    if (!chatWindow) return;
+
+    chatWindow.classList.toggle("active");
+
+    if (chatWindow.classList.contains("active")) {
+        userMessage?.focus();
+    }
+}
+
+
+/* =========================================================
+   5. HORLOGE
+========================================================= */
+
+function getTime() {
+    return new Date().toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+
+/* =========================================================
+   6. AFFICHAGE DES MESSAGES
+========================================================= */
+
+function addMessage(content, sender = "assistant") {
+
+    if (!chatMessages) return;
+
+    const message = document.createElement("div");
+    message.className = `message ${sender}`;
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+
+    const avatarIcon = document.createElement("i");
+
+    avatarIcon.className = sender === "user"
+        ? "fa-solid fa-user"
+        : "fa-solid fa-brain";
+
+    avatar.appendChild(avatarIcon);
+
+    const messageContent = document.createElement("div");
+    messageContent.className = "message-content";
+
+    const text = document.createElement("div");
+    text.textContent = content;
+
+    messageContent.appendChild(text);
+
+    const time = document.createElement("span");
+    time.className = "message-time";
+    time.textContent = getTime();
+
+    messageContent.appendChild(time);
+
+    message.appendChild(avatar);
+    message.appendChild(messageContent);
+
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+
+/* =========================================================
+   7. INDICATEUR DE SAISIE
+========================================================= */
+
+function showTyping() {
+    typingIndicator?.classList.add("active");
+}
+
+function hideTyping() {
+    typingIndicator?.classList.remove("active");
+}
+
+
+/* =========================================================
+   8. CONNEXION AU BACKEND OPENAI
+========================================================= */
+
+async function askOpenAI(message) {
+
+    if (
+        !AI_BACKEND_URL ||
+        AI_BACKEND_URL.includes("TON-BACKEND")
+    ) {
+        throw new Error(
+            "L'adresse du serveur n'est pas encore configurée."
+        );
+    }
+
+    const response = await fetch(AI_BACKEND_URL, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            message: message,
+            history: conversationHistory
+        })
+
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+        data = JSON.parse(raw);
+    } catch {
+        throw new Error(
+            "Réponse du serveur invalide (HTTP " +
+            response.status + ")."
+        );
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.error || "Erreur du serveur (HTTP " +
+            response.status + ")."
+        );
+    }
+
+    if (!data.reply) {
+        throw new Error(
+            "Le serveur n'a retourné aucune réponse."
+        );
+    }
+
+    return data.reply;
+}
+
+
+/* =========================================================
+   9. ENVOYER UN MESSAGE
+========================================================= */
+
+async function sendMessage() {
+
+    const message = userMessage?.value.trim();
+
+    if (!message || isWaiting) return;
+
+    isWaiting = true;
+
+    if (sendButton) {
+        sendButton.disabled = true;
+    }
+
+    addMessage(message, "user");
+
+    userMessage.value = "";
+    userMessage.style.height = "43px";
+
+    if (quickQuestions) {
+        quickQuestions.style.display = "none";
+    }
+
+    showTyping();
+
+    try {
+
+        const answer = await askOpenAI(message);
+
+        conversationHistory.push(
+            { role: "user", content: message },
+            { role: "assistant", content: answer }
+        );
+
+        conversationHistory = conversationHistory.slice(-16);
+
+        hideTyping();
+
+        addMessage(answer, "assistant");
+
+    } catch (error) {
+
+        console.error("Erreur assistant :", error);
+
+        hideTyping();
+
+        addMessage(
+            "Je suis momentanément indisponible. " +
+            "Veuillez réessayer dans quelques instants ou contacter " +
+            "directement Copperbelt Leadvision sur WhatsApp : " +
+            "https://wa.me/243977256676",
+            "assistant"
+        );
+
+    } finally {
+
+        isWaiting = false;
+
+        if (sendButton) {
+            sendButton.disabled = false;
+        }
+
+        userMessage?.focus();
+    }
+}
+
+
+/* =========================================================
+   10. QUESTIONS RAPIDES
+========================================================= */
+
+function sendQuickQuestion(question) {
+
+    if (!userMessage || isWaiting) return;
+
+    userMessage.value = question;
+    sendMessage();
+}
+
+
+/* =========================================================
+   11. NOUVELLE CONVERSATION
+========================================================= */
+
+function resetChat() {
+
+    if (isWaiting) return;
+
+    conversationHistory = [];
+
+    if (chatMessages) {
+        chatMessages.innerHTML = "";
+    }
+
+    addMessage(
+        "Bonjour et bienvenue chez Copperbelt Leadvision ! " +
+        "Comment puis-je vous accompagner aujourd'hui ?",
+        "assistant"
+    );
+
+    if (quickQuestions) {
+        quickQuestions.style.display = "flex";
+    }
+}
+
+
+/* =========================================================
+   12. AJUSTEMENT DU CHAMP DE SAISIE
+========================================================= */
+
+userMessage?.addEventListener("input", function () {
+
+    this.style.height = "43px";
+
+    this.style.height =
+        Math.min(this.scrollHeight, 100) + "px";
+
+});
+
+
+/* =========================================================
+   13. RACCOURCIS CLAVIER
+========================================================= */
+
+userMessage?.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+
+    if (event.key === "Escape") {
+        closeChat();
+    }
+
+});
+
+
+/* =========================================================
+   14. INITIALISATION
+========================================================= */
+
+console.log("Copperbelt Leadvision AI : interface initialisée.");
+
+</script>
+
+</body>
+</html>

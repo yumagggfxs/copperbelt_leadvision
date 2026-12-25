@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102536">
+
+  <title>Gouvernance Minière | Copperbelt Leadvision</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #102536;
+      --navy-light: #19394e;
+      --gold: #c5a267;
+      --cream: #f7f6f2;
+      --white: #ffffff;
+      --text: #39454d;
+      --muted: #737d83;
+      --border: #e8e5de;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(197,162,103,.25);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo img {
+      width: 49px;
+      height: 49px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: white;
+    }
+
+    .brand-name {
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: .5px;
+      line-height: 1.3;
+    }
+
+    .brand-name span {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: #e5e9eb;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links .nav-button {
+      padding: 10px 17px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      font-size: 23px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(16,37,54,.94), rgba(16,37,54,.76)),
+        url("images/gouvernance-miniere.jpg") center/cover no-repeat;
+      color: white;
+      padding: 110px 0 105px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(37px, 5vw, 59px);
+      line-height: 1.2;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: #e0e5e8;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 23px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+      border: 1px solid var(--gold);
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.3;
+      margin-bottom: 17px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* INTRODUCTION */
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .intro-text h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 35px;
+      line-height: 1.3;
+      margin-bottom: 22px;
+    }
+
+    .intro-text p {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .intro-text strong {
+      color: var(--navy);
+    }
+
+    /* SLIDER ET ARRIÈRE-PLAN */
+
+    .intro-image {
+      min-height: 390px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border-left: 5px solid var(--gold);
+      border-radius: 3px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(16,37,54,.18),
+          rgba(16,37,54,.50)
+        ),
+        url("images/mine.jpg") center center / cover no-repeat;
+    }
+
+    .slider-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 1s ease, transform 5s ease;
+      z-index: 0;
+    }
+
+    .slider-image.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .intro-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        rgba(16,37,54,.45),
+        transparent 60%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slider-controls {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 15px;
+      pointer-events: none;
+    }
+
+    .slider-arrow {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 50%;
+      background: rgba(16,37,54,.72);
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      transition: .3s;
+      pointer-events: auto;
+    }
+
+    .slider-arrow:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .slider-indicators {
+      position: absolute;
+      z-index: 3;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-dot {
+      width: 24px;
+      height: 4px;
+      border: none;
+      background: rgba(255,255,255,.65);
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .slider-dot.active {
+      width: 38px;
+      background: var(--gold);
+    }
+
+    /* SERVICES */
+
+    .services-content {
+      max-width: 900px;
+    }
+
+    .services-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .quote {
+      margin-top: 30px;
+      padding: 25px 28px;
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      line-height: 1.5;
+    }
+
+    /* PRESTATIONS */
+
+    .prestations-section {
+      background: var(--cream);
+    }
+
+    .prestations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .prestation-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 25px;
+      border: 1px solid var(--border);
+      background: white;
+      transition: .3s;
+    }
+
+    .prestation-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(16,37,54,.06);
+    }
+
+    .prestation-number {
+      min-width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .prestation-card h3 {
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .prestation-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* CTA */
+
+    .cta-section {
+      background:
+        linear-gradient(rgba(16,37,54,.95), rgba(16,37,54,.95)),
+        url("images/gouvernance-miniere.jpg") center/cover no-repeat;
+      color: white;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 39px);
+      margin-bottom: 17px;
+    }
+
+    .cta-section p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #d8e0e4;
+      font-size: 15px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0b1c29;
+      color: #c7d0d5;
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-content p {
+      font-size: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: #c7d0d5;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-top: 1px solid rgba(197,162,103,.25);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .intro-image {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        min-height: 74px;
+      }
+
+      .logo img {
+        width: 43px;
+        height: 43px;
+      }
+
+      .brand-name {
+        font-size: 13px;
+      }
+
+      .brand-name span {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      .nav-links {
+        top: 74px;
+      }
+
+      .hero {
+        padding: 75px 0;
+        background-position: 60% center;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .intro-text h2 {
+        font-size: 29px;
+      }
+
+      .intro-image {
+        min-height: 260px;
+      }
+
+      .prestations-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prestation-card {
+        padding: 20px;
+        gap: 15px;
+      }
+
+      .prestation-number {
+        min-width: 42px;
+        height: 42px;
+        font-size: 18px;
+      }
+
+      .quote {
+        font-size: 19px;
+        padding: 20px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+        <div class="logo">
+          <img src="images/logo.png" alt="Logo Copperbelt Leadvision">
+        </div>
+
+        <div class="brand-name">
+          COPPERBELT LEADVISION
+          <span>CONSEIL • STRATÉGIE • LEADERSHIP</span>
+        </div>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        type="button"
+      >
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Accueil</a>
+        <a href="nos%20livrables.html">Nos domaines</a>
+        <a href="inscription.html">Créer un compte</a>
+        <a href="connexion.html" class="nav-button">Connexion</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="eyebrow">Nos domaines d'expertise</div>
+
+          <h1>
+            Gouvernance <span>Minière</span>
+          </h1>
+
+          <p>
+            Accompagner les projets miniers dans la mise en place
+            de stratégies de gouvernance responsables, favorisant
+            la paix, la coopération et un développement durable
+            au bénéfice de toutes les parties prenantes.
+          </p>
+
+          <a href="#prestations" class="btn">
+            Découvrir nos prestations
+            <i class="fas fa-arrow-right"></i>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION ET SLIDER -->
+    <section>
+      <div class="container intro-grid">
+
+        <div class="intro-text">
+
+          <div class="eyebrow">Bienvenue</div>
+
+          <h2>Faire des ressources naturelles une véritable richesse collective</h2>
+
+      
+
+          <p>
+            Copperbelt Leadvision accompagne les entreprises,
+            les institutions et les organisations dans la réflexion
+            et la mise en place de mécanismes de gouvernance adaptés
+            aux réalités du secteur minier.
+          </p>
+
+          <p>
+            Notre approche prend en considération les enjeux
+            économiques, sociaux, institutionnels et environnementaux
+            afin de favoriser des relations durables entre les
+            entreprises, les communautés et les partenaires.
+          </p>
+
+        </div>
+
+        <div
+          class="intro-image"
+          id="miningSlider"
+          role="region"
+          aria-label="Galerie d'images sur la gouvernance minière"
+          tabindex="0"
+        >
+
+          <img
+            src="images/Leadvision7.jpg"
+            class="slider-image active"
+            alt="Gouvernance et exploitation minière"
+            fetchpriority="high">
+
+          <img
+            src="images/Leadvision8.jpg"
+            class="slider-image"
+            alt="Activités minières"
+            loading="lazy">
+
+          <img
+            src="images/Leadvision6.jpg"
+            class="slider-image"
+            alt="Environnement et exploitation minière"
+            loading="lazy">
+
+          
+
+          <div class="slider-controls">
+
+            <button
+              type="button"
+              class="slider-arrow"
+              id="sliderPrev"
+              aria-label="Image précédente"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <button
+              type="button"
+              class="slider-arrow"
+              id="sliderNext"
+              aria-label="Image suivante"
+            >
+              <i class="fas fa-chevron-right"></i>
+            </button>
+
+          </div>
+
+          <div class="slider-indicators" id="sliderIndicators">
+
+            <button type="button" class="slider-dot active" aria-label="Afficher l'image 1"></button>
+            <button type="button" class="slider-dot" aria-label="Afficher l'image 2"></button>
+            <button type="button" class="slider-dot" aria-label="Afficher l'image 3"></button>
+            <button type="button" class="slider-dot" aria-label="Afficher l'image 4"></button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NOS SERVICES -->
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Notre accompagnement</div>
+          <h2>Nos services</h2>
+        </div>
+
+        <div class="services-content">
+
+          <p>
+            Nous accompagnons les organisations du secteur minier
+            dans l'amélioration de leurs mécanismes de gouvernance,
+            la structuration de leurs relations institutionnelles
+            et la définition de stratégies adaptées à leurs ambitions.
+          </p>
+
+          <p>
+            Nous contribuons également à renforcer le dialogue
+            entre les entreprises, les autorités, les communautés
+            locales et les partenaires, en privilégiant des approches
+            constructives et mutuellement bénéfiques.
+          </p>
+
+        
+
+          <div class="quote">
+            « Ressources naturelles, malédiction ou bénédiction ? »
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+<!-- ==========================================
+     COPPERBELT LEADVISION
+     ASSISTANT VIRTUEL FLOTTANT
+========================================== -->
+
+<style>
+.virtual-assistant-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 100px;
+    z-index: 999999;
+
+    width: 72px;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #19394e, #102536);
+    border: 3px solid #c5a267;
+    border-radius: 50%;
+
+    box-shadow:
+        0 7px 25px rgba(0,0,0,.35),
+        0 0 18px rgba(197,162,103,.35);
+
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease;
+
+    animation: assistantFloat 3s ease-in-out infinite;
+}
+
+/* ICÔNE DU ROBOT */
+
+.virtual-assistant-btn svg {
+    width: 43px;
+    height: 43px;
+
+    fill: none;
+    stroke: #e4c58d;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* EFFET AU SURVOL */
+
+.virtual-assistant-btn:hover {
+    transform: scale(1.12);
+    background: #244c65;
+
+    box-shadow:
+        0 8px 35px rgba(197,162,103,.6);
+}
+
+/* ANNEAU LUMINEUX */
+
+.virtual-assistant-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+
+    border: 2px solid #c5a267;
+    border-radius: 50%;
+
+    pointer-events: none;
+    animation: assistantPulse 2s infinite;
+}
+
+/* ANIMATION FLOTTANTE */
+
+@keyframes assistantFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+/* ANIMATION DE PULSATION */
+
+@keyframes assistantPulse {
+    0% {
+        transform: scale(.9);
+        opacity: .9;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 600px) {
+    .virtual-assistant-btn {
+        width: 63px;
+        height: 63px;
+
+        right: 16px;
+        bottom: 85px;
+    }
+
+    .virtual-assistant-btn svg {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    .virtual-assistant-btn,
+    .virtual-assistant-btn::after {
+        animation: none;
+    }
+}
+</style>
+
+<!-- BOUTON ASSISTANT VIRTUEL -->
+
+<a
+    href="/assistant.html"
+    class="virtual-assistant-btn"
+    aria-label="Ouvrir l'assistant virtuel Copperbelt Leadvision"
+    title="Assistant virtuel"
+>
+
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+
+        <!-- Antenne -->
+        <path d="M24 5v5"/>
+        <circle cx="24" cy="3.5" r="2"
+                fill="#e4c58d"/>
+
+        <!-- Tête du robot -->
+        <rect x="8" y="12"
+              width="32" height="27"
+              rx="9"/>
+
+        <!-- Oreilles -->
+        <path d="M8 21H4v9h4"/>
+        <path d="M40 21h4v9h-4"/>
+
+        <!-- Yeux -->
+        <circle cx="18" cy="23" r="2.5"
+                fill="#e4c58d"/>
+        <circle cx="30" cy="23" r="2.5"
+                fill="#e4c58d"/>
+
+        <!-- Sourire -->
+        <path d="M18 31q6 6 12 0"/>
+
+        <!-- Détails -->
+        <path d="M17 16h14"/>
+
+    </svg>
+
+</a>
+
+<!-- FIN ASSISTANT VIRTUEL -->
+
+    <!-- NOS PRESTATIONS -->
+    <section class="prestations-section" id="prestations">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">Ce que nous proposons</div>
+
+          <h2>Nos différentes prestations</h2>
+
+          <p>
+            Des interventions destinées à accompagner les projets miniers,
+            améliorer leur structuration et favoriser une exploitation
+            responsable des ressources naturelles.
+          </p>
+
+        </div>
+
+        <div class="prestations-grid">
+
+          <article class="prestation-card">
+            <div class="prestation-number">01</div>
+            <div>
+              <h3>Études des faisabilités des projets miniers</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">02</div>
+            <div>
+              <h3>Élaboration de business plans miniers et projets de transformation minière</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+
+      
+
+          <article class="prestation-card">
+            <div class="prestation-number">03</div>
+            <div>
+              <h3>Conseils en négociation minière</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">04</div>
+            <div>
+              <h3>Conseils, stratégies et rédaction de contrats miniers</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">05</div>
+            <div>
+              <h3>Élaboration de cahiers des charges communautaires</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">06</div>
+            <div>
+              <h3>Mining joint ventures & investissements</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+          
+          <article class="prestation-card">
+            <div class="prestation-number">07</div>
+            <div>
+              <h3>Due diligence</h3>
+              <p>
+                
+              </p>
+                
+            </div>
+          </article>
+          <article class="prestation-card">
+            <div class="prestation-number">08</div>
+            <div>
+              <h3>Conseils et élaboration de plans de réhabilitation environnementale</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">09</div>
+            <div>
+              <h3>Conseils et planification de l'après-mine</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+
+          <article class="prestation-card">
+            <div class="prestation-number">10</div>
+            <div>
+              <h3>Formations</h3>
+              <p>
+                
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+
+        <h2>Construisons une gouvernance minière responsable.</h2>
+
+        <p>
+          Vous souhaitez structurer un projet minier, améliorer
+          votre gouvernance ou renforcer vos relations avec
+          les parties prenantes ? Échangeons sur vos objectifs
+          et vos besoins.
+        </p>
+
+        <a href="formulaire.html" class="btn">
+          Solliciter un service
+          <i class="fas fa-arrow-right"></i>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+
+      <p>
+        © <span id="currentYear"></span> Copperbelt Leadvision.
+        Tous droits réservés.
+      </p>
+
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="nos%20livrables.html">Nos domaines</a>
+        <a href="formulaire.html">Nous contacter</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // MENU MOBILE
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+      );
+
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    // SLIDER
+
+    const slides = Array.from(
+      document.querySelectorAll(".slider-image")
+    );
+
+    const dots = Array.from(
+      document.querySelectorAll(".slider-dot")
+    );
+
+    const sliderPrev = document.getElementById("sliderPrev");
+    const sliderNext = document.getElementById("sliderNext");
+    const slider = document.getElementById("miningSlider");
+
+    let currentSlide = 0;
+    let sliderTimer = null;
+
+    function showSlide(index) {
+      if (!slides.length) return;
+
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("active", i === currentSlide);
+      });
+
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    function previousSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    function startSlider() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(nextSlide, 5000);
+    }
+
+    function manualNavigation(index) {
+      showSlide(index);
+      startSlider();
+    }
+
+    sliderNext.addEventListener("click", function () {
+      manualNavigation(currentSlide + 1);
+    });
+
+    sliderPrev.addEventListener("click", function () {
+      manualNavigation(currentSlide - 1);
+    });
+
+    dots.forEach(function (dot, index) {
+      dot.addEventListener("click", function () {
+        manualNavigation(index);
+      });
+    });
+
+    // Pause lorsque le pointeur est sur le slider
+
+    slider.addEventListener("mouseenter", function () {
+      clearInterval(sliderTimer);
+    });
+
+    slider.addEventListener("mouseleave", function () {
+      startSlider();
+    });
+
+    // Navigation au clavier
+
+    slider.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") {
+        manualNavigation(currentSlide + 1);
+      }
+
+      if (event.key === "ArrowLeft") {
+        manualNavigation(currentSlide - 1);
+      }
+    });
+
+    // ANNÉE AUTOMATIQUE
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    // Démarrage du slider
+
+    showSlide(0);
+    startSlider();
+  </script>
+
+</body>
+</html>
